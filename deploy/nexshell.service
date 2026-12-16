@@ -1,0 +1,37 @@
+[Unit]
+Description=NexShell Cloud Platform
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=nexshell
+Group=nexshell
+SupplementaryGroups=docker
+WorkingDirectory=/var/lib/nexshell
+EnvironmentFile=/etc/nexshell/nexshell.env
+# Re-apply the customer-network firewall (as root) before every start, e.g. after a reboot.
+ExecStartPre=+/usr/local/sbin/nexshell-firewall.sh
+ExecStart=/usr/local/bin/nexshell
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+# The control plane itself is capped; customer containers live in Docker's own cgroups.
+MemoryHigh=450M
+MemoryMax=600M
+TasksMax=256
+LimitNOFILE=8192
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/nexshell /run/docker.sock
+
+[Install]
+WantedBy=multi-user.target

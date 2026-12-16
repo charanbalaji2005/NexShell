@@ -1,0 +1,26 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-gnu,aarch64-unknown-linux-gnu
+      - run: pip install ziglang && cargo install cargo-zigbuild
+      - run: cargo zigbuild --release --target x86_64-unknown-linux-gnu.2.31
+      - run: cargo zigbuild --release --target aarch64-unknown-linux-gnu.2.31
+      - run: |
+          mkdir -p nexshell-release/bin
+          cp target/x86_64-unknown-linux-gnu/release/nexshell nexshell-release/bin/nexshell-amd64
+          cp target/aarch64-unknown-linux-gnu/release/nexshell nexshell-release/bin/nexshell-arm64
+          cp -r deploy scripts README.md .env.example nexshell-release/
+          tar czf nexshell-release.tar.gz nexshell-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexshell-release
+          path: nexshell-release.tar.gz

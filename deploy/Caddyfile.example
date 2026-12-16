@@ -1,0 +1,13 @@
+# install.sh writes /etc/caddy/Caddyfile for you. This is what it looks like.
+{
+	email admin@example.com
+}
+
+nexshell.example.com {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:8080
+}
