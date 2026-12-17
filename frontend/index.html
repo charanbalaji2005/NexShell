@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>NexShell: Linux workspaces with real SSH, billed per second</title>
+<meta name="description" content="Launch isolated Linux environments in seconds. Browser terminal, SSH from any computer, pay-as-you-go with UPI.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/theme-init.js"></script>
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<div class="backdrop"></div>
+<header class="sticky top-2.5 z-20 mx-auto max-w-[1180px] px-3">
+  <div class="glass glass-blur flex h-13 items-center gap-1 pr-2 pl-4">
+    <a class="flex items-center gap-2.5 text-[1.07rem] font-semibold tracking-tight" href="/"><img src="/favicon.svg" width="26" height="26" alt="">NexShell</a>
+    <span class="flex-1"></span>
+    <a href="#pricing" class="btn btn-ghost max-sm:!hidden">Pricing</a>
+    <a href="#images" class="btn btn-ghost max-sm:!hidden">Distributions</a>
+    <a href="/app#login" class="btn btn-primary">Sign in</a>
+  </div>
+</header>
+<main class="mx-auto max-w-[1180px] px-5">
+  <section class="grid items-center gap-10 pt-16 pb-20 lg:grid-cols-[1fr_1.1fr] lg:pt-24">
+    <div>
+      <h1 class="text-[2.5rem] leading-[1.12] tracking-[-0.03em] sm:text-[3rem]">A real Linux box, ready in seconds</h1>
+      <p class="mt-5 max-w-[52ch] text-[1.15rem] text-muted">Pick a distribution, choose CPU and RAM, and get an isolated Linux environment with a browser terminal and an SSH login. Pay only for the time it runs.</p>
+      <div class="mt-7 flex flex-wrap gap-2.5"><a href="/app#new" class="btn btn-primary !h-11 !px-5">Deploy an instance</a><a href="#pricing" class="btn !h-11 !px-5">See pricing</a></div>
+      <p class="mt-5 text-dim">Environments are Linux containers with dedicated memory and CPU limits, not full virtual machines.</p>
+    </div>
+    <figure class="term-stage rounded-[16px] p-3 sm:p-5" data-wall="light" style="--tbg:12,14,22;--accent:128,146,190">
+      <div class="term-pane !h-auto">
+        <div class="border-b border-white/10 px-4 py-2.5 text-[0.86rem] text-[#b9bdc9]">Example session</div>
+        <pre class="overflow-x-auto p-4 font-mono text-[0.93rem] leading-[1.7] text-[#f5f5f5]"><span class="text-[#93c5fd]">PS&gt;</span> ssh user1042@ssh.example.com -p 2222
+user1042@ssh.example.com's password:
+<span class="text-[#86efac]">root@ubuntu-lab:~#</span> head -1 /etc/os-release
+PRETTY_NAME="Ubuntu 24.04 LTS"
+<span class="text-[#86efac]">root@ubuntu-lab:~#</span> apt install -y git python3 nmap
+<span class="text-[#86efac]">root@ubuntu-lab:~#</span> <span class="bg-white">&nbsp;</span></pre>
+      </div>
+    </figure>
+  </section>
+  <section class="glass grid md:grid-cols-3 md:divide-x">
+    <div class="p-6"><h2>Choose a size</h2><p class="mt-1.5 text-muted">From 0.25 to 2 vCPU and 128 MB to 4 GB of RAM. Sizes reflect what the host can run right now, and memory is never oversold.</p></div>
+    <div class="p-6"><h2>Connect your way</h2><p class="mt-1.5 text-muted">Open tabs and split panes in the browser, or use any SSH client with a generated password or your own key.</p></div>
+    <div class="p-6"><h2>Keep your files</h2><p class="mt-1.5 text-muted">Everything in <code>/root</code> is on a persistent volume that survives stops and restarts until you delete the instance.</p></div>
+  </section>
+  <section id="images" class="scroll-mt-20 pt-20">
+    <h2 class="text-[1.6rem]">Distributions</h2>
+    <p class="mt-1 text-muted">Official images. You have root, so install whatever the package manager offers.</p>
+    <ul class="glass mt-5 grid overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
+      <li class="flex items-center gap-3 px-4 py-3.5"><span aria-hidden="true" class="os size-5" style="--os:#e95420;--os-src:url(/static/os/ubuntu.svg)"></span>Ubuntu 24.04 and 22.04</li>
+      <li class="flex items-center gap-3 px-4 py-3.5"><span aria-hidden="true" class="os size-5" style="--os:#e8447c;--os-src:url(/static/os/debian.svg)"></span>Debian 12</li>
+      <li class="flex items-center gap-3 px-4 py-3.5"><span aria-hidden="true" class="os size-5" style="--os:#51a2da;--os-src:url(/static/os/fedora.svg)"></span>Fedora 41</li>
+      <li class="flex items-center gap-3 px-4 py-3.5"><span aria-hidden="true" class="os size-5" style="--os:#2f86b5;--os-src:url(/static/os/alpine.svg)"></span>Alpine 3.20</li>
+      <li class="flex items-center gap-3 px-4 py-3.5"><span aria-hidden="true" class="os size-5" style="--os:#b487c9;--os-src:url(/static/os/centos.svg)"></span>CentOS Stream 9</li>
+      <li class="flex items-center gap-3 px-4 py-3.5"><span aria-hidden="true" class="os size-5" style="--os:#10b981;--os-src:url(/static/os/rocky.svg)"></span>Rocky Linux 9</li>
+      <li class="flex items-center gap-3 px-4 py-3.5"><span aria-hidden="true" class="os size-5" style="--os:#e0832f;--os-src:url(/static/os/alma.svg)"></span>AlmaLinux 9</li>
+      <li class="flex items-center gap-3 px-4 py-3.5"><span aria-hidden="true" class="os size-5" style="--os:#d9553f;--os-src:url(/static/os/oracle.svg)"></span>Oracle Linux 9</li>
+      <li class="flex items-center gap-3 px-4 py-3.5"><span aria-hidden="true" class="os size-5" style="--os:#73ba25;--os-src:url(/static/os/opensuse.svg)"></span>openSUSE Leap 15.6</li>
+      <li class="flex items-center gap-3 px-4 py-3.5"><span aria-hidden="true" class="os size-5" style="--os:#1793d1;--os-src:url(/static/os/arch.svg)"></span>Arch Linux</li>
+      <li class="flex items-center gap-3 px-4 py-3.5"><span aria-hidden="true" class="os size-5" style="--os:#6f8fd6;--os-src:url(/static/os/nixos.svg)"></span>NixOS</li>
+    </ul>
+  </section>
+  <section id="pricing" class="scroll-mt-20 pt-20">
+    <h2 class="text-[1.6rem]">Pricing</h2>
+    <p class="mt-1 max-w-[70ch] text-muted">You pay for what you allocate, per second, while it runs. A stopped instance is charged for its disk only. At zero balance, instances stop and files are kept.</p>
+    <div class="glass mt-5 overflow-x-auto"><table class="table min-w-[560px]">
+      <thead><tr><th>Example</th><th>CPU</th><th>RAM</th><th>Disk</th><th class="!text-right">Per hour</th></tr></thead>
+      <tbody class="num">
+        <tr><td class="font-medium">Starter</td><td>0.25 vCPU</td><td>256 MB</td><td>2 GB</td><td class="text-right font-semibold">₹0.45</td></tr>
+        <tr><td class="font-medium">Builder</td><td>0.5 vCPU</td><td>512 MB</td><td>5 GB</td><td class="text-right font-semibold">₹0.85</td></tr>
+        <tr><td class="font-medium">Pro</td><td>1 vCPU</td><td>1 GB</td><td>10 GB</td><td class="text-right font-semibold">₹1.65</td></tr>
+      </tbody></table></div>
+    <p class="mt-3 text-dim">These are the platform's default rates. Your operator may set different ones, and the console always shows the exact price before you deploy.</p>
+  </section>
+  <section class="pt-20">
+    <h2 class="text-[1.6rem]">Isolation</h2>
+    <p class="mt-1 max-w-[75ch] text-muted">Each workspace has its own namespaces, CPU, memory and process limits, reduced Linux capabilities, and a private network per customer. Cloud metadata endpoints and the host are firewalled off, and the SSH gateway refuses port forwarding.</p>
+  </section>
+</main>
+<footer class="mx-auto mt-20 flex max-w-[1180px] flex-wrap justify-between gap-3 border-t border-line px-5 py-7 text-muted"><span>NexShell, shared-host Linux workspaces</span><a href="/app" class="text-fg underline">Open console</a></footer>
+</body>
+</html>

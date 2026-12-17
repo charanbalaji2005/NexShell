@@ -88,13 +88,30 @@ balance/ledger consistency, and the firewall blocking container → host traffic
 - The disk size is billed but not hard-enforced unless Docker runs on XFS with `pquota` (`STORAGE_QUOTA=1`).
 - No GPU/CUDA allocation yet. GPUs are detected and shown, but instances are CPU-only. A GPU host needs
   NVIDIA drivers + NVIDIA Container Toolkit plus a `DeviceRequests` option in `runtime.rs`.
-- No 2FA, email verification, invoices/refund UI, public app URLs/custom domains, or React Flow
-  network editor yet. Docker-in-Docker and Kubernetes clusters are deliberately not offered.
+- No 2FA, email verification, invoices/refund UI, public app URLs/custom domains, port exposure,
+  per-instance CPU/RAM metrics or logs, or standalone volumes yet. The console says so where these would appear. Docker-in-Docker and Kubernetes clusters are deliberately not offered.
 - The Docker socket gives the `nexshell` service root-equivalent power on the host. Keep the VM
   dedicated to NexShell.
 - Capacity on a 1 GB host is about 2 small (256 MB) instances. Use Standard_B2s (4 GB) or larger for real use.
 - The release includes the AMD64 binary only (ARM64 build via `.github/workflows/release.yml`).
 - Measured in the build environment: 6.7 MB binary, 27 MB RSS idle, ~48 MB RSS with active terminals. Not yet benchmarked on a 1 GB Azure VM; run `scripts/benchmark.sh` after deploy.
+
+- VS Code Remote SSH does not work, because it needs TCP forwarding and the gateway refuses it.
+
+## Frontend
+The console is a static React app (Vite, TypeScript, Tailwind CSS, Radix, TanStack Query, xterm.js, React Flow) in
+`frontend/`. `npm run build` writes it to `web/`, and `build.rs` embeds `web/` in the Rust binary. Node.js is only
+needed to change the UI. Commit `web/` so that `cargo build` works without it.
+
+```bash
+cd frontend
+npm ci
+npm run dev      # http://localhost:5173/static/app.html, proxies /api to localhost:8080
+npm run build    # type-checks, then writes ../web. Rebuild the Rust binary afterwards.
+```
+`npm run e2e` deploys, uses and deletes a real container, and checks every page for accessibility problems. Use a test
+server and account. It needs `NX_URL` and `NX_SESSION` (see the top of `frontend/tests/e2e.mjs`) and a browser from
+`npx playwright-core install chromium-headless-shell`.
 
 ## Build from source
 ```bash
